@@ -1,0 +1,182 @@
+import { useState } from 'react';
+import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFinancas } from '../context/FinancasContext';
+
+// a tela tem 3 modos: 'cadastro' (sem conta salva), 'entrar' e 'recuperar' (esqueci a senha)
+export default function LoginScreen() {
+  const { usuario, cadastrar, entrar, redefinirSenha } = useFinancas(); // tudo vem do contexto
+  const [modo, setModo] = useState(usuario ? 'entrar' : 'cadastro'); // já tem conta? abre no entrar
+
+  const [nome, setNome] = useState(''); // um estado pra cada campo
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [palavra, setPalavra] = useState('');
+  const [confirmacao, setConfirmacao] = useState('');
+  const [erro, setErro] = useState('');
+  const [aviso, setAviso] = useState('');
+
+  const contaSemPalavra = Boolean(usuario) && !usuario.resposta; // conta antiga, de antes da palavra de segurança
+
+  function trocarModo(novo) { // limpa senha e mensagens ao trocar de modo
+    setModo(novo);
+    setErro('');
+    setAviso('');
+    setSenha('');
+    setConfirmacao('');
+    setPalavra('');
+  }
+
+  async function enviar() { // o mesmo botão serve pros 3 modos
+    setErro('');
+    setAviso('');
+    if (!email.trim()) {
+      setErro('Preencha o e-mail.');
+      return;
+    }
+
+    if (modo === 'recuperar') {
+      const r = await redefinirSenha(email, palavra, senha, confirmacao); // a regra fica no contexto
+      if (!r.ok) {
+        setErro(r.erro);
+        return;
+      }
+      trocarModo('entrar'); // volta pro login já com o aviso
+      setAviso('Senha alterada. Entre com a nova senha.');
+      return;
+    }
+
+    if (!senha) {
+      setErro('Preencha e-mail e senha.');
+      return;
+    }
+
+    if (modo === 'cadastro') {
+      if (!nome.trim()) {
+        setErro('Preencha seu nome.');
+        return;
+      }
+      if (senha.length < 4) {
+        setErro('A senha precisa ter pelo menos 4 caracteres.');
+        return;
+      }
+      if (!palavra.trim()) {
+        setErro('Escolha uma palavra de segurança. Ela serve para recuperar a senha.');
+        return;
+      }
+      await cadastrar(nome.trim(), email, senha, palavra); // depois disso o Rotas troca pras abas sozinho
+    } else {
+      const ok = await entrar(email, senha); // true ou false
+      if (!ok) setErro('E-mail ou senha incorretos.');
+    }
+  }
+
+  const titulos = { cadastro: 'Criar conta', entrar: 'Entrar', recuperar: 'Redefinir senha' }; // texto muda conforme o modo
+  const botoes = { cadastro: 'Cadastrar e entrar', entrar: 'Entrar', recuperar: 'Salvar nova senha' };
+
+  return (
+    <SafeAreaView style={estilos.tela}>
+      <KeyboardAvoidingView
+        style={estilos.centro}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined} // no android o teclado já empurra a tela
+      >
+        <Text style={estilos.logo}>Olho no Bolso</Text>
+        <Text style={estilos.slogan}>Seu salário, sob controle.</Text>
+
+        <View style={estilos.cartao}>
+          <Text style={estilos.titulo}>{titulos[modo]}</Text>
+          {modo === 'entrar' && <Text style={estilos.ola}>Olá de novo, {usuario.nome}!</Text>} {/* só no modo entrar */}
+
+          {modo === 'cadastro' && ( // nome só no cadastro
+            <TextInput style={estilos.input} placeholder="Nome" value={nome} onChangeText={setNome} />
+          )}
+          <TextInput
+            style={estilos.input}
+            placeholder="E-mail"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email}
+            onChangeText={setEmail}
+          />
+          {modo === 'recuperar' && ( // campos extras do esqueci a senha
+            <TextInput
+              style={estilos.input}
+              placeholder="Palavra de segurança"
+              autoCapitalize="none"
+              value={palavra}
+              onChangeText={setPalavra}
+            />
+          )}
+          <TextInput
+            style={estilos.input}
+            placeholder={modo === 'recuperar' ? 'Nova senha' : 'Senha'}
+            secureTextEntry
+            value={senha}
+            onChangeText={setSenha}
+          />
+          {modo === 'recuperar' && (
+            <TextInput
+              style={estilos.input}
+              placeholder="Confirmar nova senha"
+              secureTextEntry
+              value={confirmacao}
+              onChangeText={setConfirmacao}
+            />
+          )}
+          {modo === 'cadastro' && (
+            <>
+              <TextInput
+                style={estilos.input}
+                placeholder="Palavra de segurança"
+                autoCapitalize="none"
+                value={palavra}
+                onChangeText={setPalavra}
+              />
+              <Text style={estilos.dica}>Ex.: nome do primeiro pet. Serve para recuperar a senha.</Text>
+            </>
+          )}
+
+          {erro ? <Text style={estilos.erro}>{erro}</Text> : null} {/* mensagem vermelha */}
+          {aviso ? <Text style={estilos.aviso}>{aviso}</Text> : null} {/* mensagem verde */}
+
+          <Pressable style={estilos.botao} onPress={enviar}>
+            <Text style={estilos.botaoTexto}>{botoes[modo]}</Text>
+          </Pressable>
+
+          {modo === 'entrar' && ( // link do esqueci a senha
+            <Pressable onPress={() => trocarModo('recuperar')}>
+              <Text style={estilos.link}>Esqueci a senha</Text>
+            </Pressable>
+          )}
+          {modo === 'recuperar' && contaSemPalavra && ( // só aparece pra conta antiga
+            <Pressable onPress={() => trocarModo('cadastro')}>
+              <Text style={estilos.link}>Criar nova conta (os gastos salvos continuam)</Text>
+            </Pressable>
+          )}
+          {modo !== 'entrar' && usuario && (
+            <Pressable onPress={() => trocarModo('entrar')}>
+              <Text style={estilos.link}>Voltar ao login</Text>
+            </Pressable>
+          )}
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const estilos = StyleSheet.create({
+  tela: { flex: 1, backgroundColor: '#f5f5f5' },
+  centro: { flex: 1, justifyContent: 'center', padding: 24 },
+  logo: { fontSize: 32, fontWeight: '800', color: '#1b5e20', textAlign: 'center' },
+  slogan: { textAlign: 'center', color: '#757575', marginBottom: 24 },
+  cartao: { backgroundColor: '#fff', borderRadius: 12, padding: 20 },
+  titulo: { fontSize: 20, fontWeight: '700' },
+  ola: { color: '#757575', marginTop: 4 },
+  input: { borderWidth: 1, borderColor: '#e0e0e0', borderRadius: 8, padding: 12, marginTop: 12 },
+  dica: { color: '#757575', fontSize: 12, marginTop: 4 },
+  erro: { color: '#c62828', marginTop: 10 },
+  aviso: { color: '#1b5e20', marginTop: 10 },
+  botao: { backgroundColor: '#1b5e20', borderRadius: 8, padding: 14, alignItems: 'center', marginTop: 16 },
+  botaoTexto: { color: '#fff', fontWeight: '700' },
+  link: { color: '#1b5e20', textAlign: 'center', marginTop: 14, fontWeight: '600' },
+});

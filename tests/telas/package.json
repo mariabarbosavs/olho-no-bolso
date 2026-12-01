@@ -1,0 +1,18 @@
+{
+  "name": "olho-no-bolso-testes-de-tela",
+  "private": true,
+  "description": "Testes das telas no Node (react-native-web + jsdom), separados das dependências do Expo",
+  "type": "module",
+  "scripts": {
+    "test": "node rodar.mjs"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.0",
+    "esbuild": "0.24.0",
+    "global-jsdom": "26.0.0",
+    "jsdom": "26.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native-web": "~0.21.4"
+  }
+}
