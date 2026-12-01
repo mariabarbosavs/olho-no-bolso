@@ -85,7 +85,7 @@ export default function LoginScreen() {
 
         <View style={estilos.cartao}>
           <Text style={estilos.titulo}>{titulos[modo]}</Text>
-          {modo === 'entrar' && <Text style={estilos.ola}>Olá de novo, {usuario.nome}!</Text>} {/* só no modo entrar */}
+          {modo === 'entrar' && <Text style={estilos.ola}>Olá de novo, {usuario.nome}!</Text>}{/* só no modo entrar */}
 
           {modo === 'cadastro' && ( // nome só no cadastro
             <TextInput style={estilos.input} placeholder="Nome" value={nome} onChangeText={setNome} />
@@ -136,8 +136,8 @@ export default function LoginScreen() {
             </>
           )}
 
-          {erro ? <Text style={estilos.erro}>{erro}</Text> : null} {/* mensagem vermelha */}
-          {aviso ? <Text style={estilos.aviso}>{aviso}</Text> : null} {/* mensagem verde */}
+          {erro ? <Text style={estilos.erro}>{erro}</Text> : null}{/* mensagem vermelha */}
+          {aviso ? <Text style={estilos.aviso}>{aviso}</Text> : null}{/* mensagem verde */}
 
           <Pressable style={estilos.botao} onPress={enviar}>
             <Text style={estilos.botaoTexto}>{botoes[modo]}</Text>

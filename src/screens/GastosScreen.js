@@ -153,7 +153,7 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
                 <Text style={estilos.subtitulo}>{t.titulo}</Text>
                 <Text style={estilos.subtitulo}>{formatarReais(somar(lista))}</Text>
               </View>
-              {lista.length === 0 && <Text style={estilos.vazio}>Nenhum gasto</Text>} {/* grupo vazio */}
+              {lista.length === 0 && <Text style={estilos.vazio}>Nenhum gasto</Text>}{/* grupo vazio */}
               {lista.map((g) => ( // tocar edita, segurar exclui
                 <Pressable
                   key={g.id}

@@ -74,7 +74,7 @@ export default function HomeScreen({ navigation }) {
           <Pressable onPress={abrirPerfil}>
             <Text style={estilos.ola}>Olá{perfil.nome ? `, ${perfil.nome}` : ''} · editar</Text>
           </Pressable>
-          <Pressable onPress={sair}> {/* volta pro login */}
+          <Pressable onPress={sair}>{/* volta pro login */}
             <Text style={estilos.sair}>Sair</Text>
           </Pressable>
         </View>

@@ -7,10 +7,10 @@ import Rotas from './src/navigation/Rotas';
 export default function App() { // só junta as peças do app
   return (
     <SafeAreaProvider>
-      <FinancasProvider> {/* fica por fora pra todas as telas (até o login) acessarem os dados */}
+      <FinancasProvider>{/* fica por fora pra todas as telas (até o login) acessarem os dados */}
         <NavigationContainer>
-          <Rotas /> {/* decide entre login e abas */}
-          <StatusBar style="dark" /> {/* ícones da barra de cima escuros */}
+          <Rotas />{/* decide entre login e abas */}
+          <StatusBar style="dark" />{/* ícones da barra de cima escuros */}
         </NavigationContainer>
       </FinancasProvider>
     </SafeAreaProvider>

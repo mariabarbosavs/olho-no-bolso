@@ -23,7 +23,7 @@ export default function Tabs() {
         ),
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} /> {/* o name é o que vai no navigation.navigate */}
+      <Tab.Screen name="Home" component={HomeScreen} />{/* o name é o que vai no navigation.navigate */}
       <Tab.Screen name="Gastos" component={GastosScreen} />
       <Tab.Screen name="Calculadora" component={CalculadoraScreen} />
     </Tab.Navigator>
