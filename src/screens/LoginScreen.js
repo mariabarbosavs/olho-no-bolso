@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
 import Logo from '../components/Logo';
+import CampoSenha from '../components/CampoSenha';
 
 // a tela tem 3 modos: 'cadastro' (sem conta salva), 'entrar' e 'recuperar' (esqueci a senha)
 export default function LoginScreen() {
@@ -16,6 +17,14 @@ export default function LoginScreen() {
   const [confirmacao, setConfirmacao] = useState('');
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
+
+  const refs = { // pra conseguir dar foco no próximo campo
+    nome: useRef(null),
+    email: useRef(null),
+    senha: useRef(null),
+    palavra: useRef(null),
+    confirmacao: useRef(null),
+  };
 
   const contaSemPalavra = Boolean(usuario) && !usuario.resposta; // conta antiga, de antes da palavra de segurança
 
@@ -75,6 +84,23 @@ export default function LoginScreen() {
   const titulos = { cadastro: 'Criar conta', entrar: 'Entrar', recuperar: 'Redefinir senha' }; // texto muda conforme o modo
   const botoes = { cadastro: 'Cadastrar e entrar', entrar: 'Entrar', recuperar: 'Salvar nova senha' };
 
+  // ordem dos campos em cada modo: o "Enter" do teclado pula pro próximo, e no último envia
+  const ordem = {
+    cadastro: ['nome', 'email', 'senha', 'palavra'],
+    entrar: ['email', 'senha'],
+    recuperar: ['email', 'palavra', 'senha', 'confirmacao'],
+  }[modo];
+
+  function teclado(campo) { // props de teclado de cada campo
+    const proximo = ordem[ordem.indexOf(campo) + 1];
+    if (!proximo) return { returnKeyType: 'done', onSubmitEditing: enviar };
+    return {
+      returnKeyType: 'next',
+      submitBehavior: 'submit', // não fecha o teclado entre um campo e outro
+      onSubmitEditing: () => refs[proximo].current?.focus(),
+    };
+  }
+
   return (
     <SafeAreaView style={estilos.tela}>
       <KeyboardAvoidingView
@@ -90,49 +116,64 @@ export default function LoginScreen() {
           {modo === 'entrar' && <Text style={estilos.ola}>Olá de novo, {usuario.nome}!</Text>}{/* só no modo entrar */}
 
           {modo === 'cadastro' && ( // nome só no cadastro
-            <TextInput style={estilos.input} placeholderTextColor="#9e9e9e" placeholder="Nome" value={nome} onChangeText={setNome} />
+            <TextInput
+              ref={refs.nome}
+              style={estilos.input}
+              placeholderTextColor="#9e9e9e" placeholder="Nome"
+              value={nome}
+              onChangeText={setNome}
+              {...teclado('nome')}
+            />
           )}
           <TextInput
+            ref={refs.email}
             style={estilos.input}
             placeholderTextColor="#9e9e9e" placeholder="E-mail"
             keyboardType="email-address"
             autoCapitalize="none"
             value={email}
             onChangeText={setEmail}
+            {...teclado('email')}
           />
           {modo === 'recuperar' && ( // campos extras do esqueci a senha
             <TextInput
+              ref={refs.palavra}
               style={estilos.input}
               placeholderTextColor="#9e9e9e" placeholder="Palavra de segurança"
               autoCapitalize="none"
               value={palavra}
               onChangeText={setPalavra}
+              {...teclado('palavra')}
             />
           )}
-          <TextInput
+          <CampoSenha
+            ref={refs.senha}
             style={estilos.input}
             placeholderTextColor="#9e9e9e" placeholder={modo === 'recuperar' ? 'Nova senha' : 'Senha'}
-            secureTextEntry
             value={senha}
             onChangeText={setSenha}
+            {...teclado('senha')}
           />
           {modo === 'recuperar' && (
-            <TextInput
+            <CampoSenha
+              ref={refs.confirmacao}
               style={estilos.input}
               placeholderTextColor="#9e9e9e" placeholder="Confirmar nova senha"
-              secureTextEntry
               value={confirmacao}
               onChangeText={setConfirmacao}
+              {...teclado('confirmacao')}
             />
           )}
           {modo === 'cadastro' && (
             <>
               <TextInput
+                ref={refs.palavra}
                 style={estilos.input}
                 placeholderTextColor="#9e9e9e" placeholder="Palavra de segurança"
                 autoCapitalize="none"
                 value={palavra}
                 onChangeText={setPalavra}
+                {...teclado('palavra')}
               />
               <Text style={estilos.dica}>Ex.: nome do primeiro pet. Serve para recuperar a senha.</Text>
             </>

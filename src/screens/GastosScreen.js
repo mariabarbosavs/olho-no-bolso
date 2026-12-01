@@ -21,6 +21,8 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
     entradas, adicionarEntrada, editarEntrada, removerEntrada,
   } = useFinancas(); // dados e funções vêm do contexto
   const scrollRef = useRef(null); // pra rolar até o formulário
+  const valorRef = useRef(null); // foco no próximo campo pelo Enter do teclado
+  const totalParcelasRef = useRef(null);
   const [modo, setModo] = useState(route?.params?.modo === 'entrada' ? 'entrada' : 'gasto'); // o que o formulário lança
   const [editandoId, setEditandoId] = useState(null); // null = registro novo, id = editando
   const salvandoRef = useRef(false); // trava contra toque duplo em Salvar
@@ -187,8 +189,12 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
             placeholderTextColor="#9e9e9e" placeholder="Descrição"
             value={descricao}
             onChangeText={setDescricao}
+            returnKeyType="next" // Enter pula pro valor
+            submitBehavior="submit"
+            onSubmitEditing={() => valorRef.current?.focus()}
           />
           <TextInput
+            ref={valorRef}
             style={estilos.input}
             placeholderTextColor="#9e9e9e" placeholder="Valor (R$)"
             keyboardType="decimal-pad"
@@ -227,8 +233,12 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
                     keyboardType="number-pad"
                     value={parcelaAtual}
                     onChangeText={setParcelaAtual}
+                    returnKeyType="next" // Enter pula pro total
+                    submitBehavior="submit"
+                    onSubmitEditing={() => totalParcelasRef.current?.focus()}
                   />
                   <TextInput
+                    ref={totalParcelasRef}
                     style={[estilos.input, estilos.metade]}
                     placeholderTextColor="#9e9e9e" placeholder="Total de parcelas"
                     keyboardType="number-pad"
