@@ -90,11 +90,11 @@ export default function LoginScreen() {
           {modo === 'entrar' && <Text style={estilos.ola}>Olá de novo, {usuario.nome}!</Text>}{/* só no modo entrar */}
 
           {modo === 'cadastro' && ( // nome só no cadastro
-            <TextInput style={estilos.input} placeholder="Nome" value={nome} onChangeText={setNome} />
+            <TextInput style={estilos.input} placeholderTextColor="#9e9e9e" placeholder="Nome" value={nome} onChangeText={setNome} />
           )}
           <TextInput
             style={estilos.input}
-            placeholder="E-mail"
+            placeholderTextColor="#9e9e9e" placeholder="E-mail"
             keyboardType="email-address"
             autoCapitalize="none"
             value={email}
@@ -103,7 +103,7 @@ export default function LoginScreen() {
           {modo === 'recuperar' && ( // campos extras do esqueci a senha
             <TextInput
               style={estilos.input}
-              placeholder="Palavra de segurança"
+              placeholderTextColor="#9e9e9e" placeholder="Palavra de segurança"
               autoCapitalize="none"
               value={palavra}
               onChangeText={setPalavra}
@@ -111,7 +111,7 @@ export default function LoginScreen() {
           )}
           <TextInput
             style={estilos.input}
-            placeholder={modo === 'recuperar' ? 'Nova senha' : 'Senha'}
+            placeholderTextColor="#9e9e9e" placeholder={modo === 'recuperar' ? 'Nova senha' : 'Senha'}
             secureTextEntry
             value={senha}
             onChangeText={setSenha}
@@ -119,7 +119,7 @@ export default function LoginScreen() {
           {modo === 'recuperar' && (
             <TextInput
               style={estilos.input}
-              placeholder="Confirmar nova senha"
+              placeholderTextColor="#9e9e9e" placeholder="Confirmar nova senha"
               secureTextEntry
               value={confirmacao}
               onChangeText={setConfirmacao}
@@ -129,7 +129,7 @@ export default function LoginScreen() {
             <>
               <TextInput
                 style={estilos.input}
-                placeholder="Palavra de segurança"
+                placeholderTextColor="#9e9e9e" placeholder="Palavra de segurança"
                 autoCapitalize="none"
                 value={palavra}
                 onChangeText={setPalavra}

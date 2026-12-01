@@ -184,13 +184,13 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
           <Text style={estilos.subtitulo}>{tituloFormulario}</Text>
           <TextInput
             style={estilos.input}
-            placeholder="Descrição"
+            placeholderTextColor="#9e9e9e" placeholder="Descrição"
             value={descricao}
             onChangeText={setDescricao}
           />
           <TextInput
             style={estilos.input}
-            placeholder="Valor (R$)"
+            placeholderTextColor="#9e9e9e" placeholder="Valor (R$)"
             keyboardType="decimal-pad"
             value={valor}
             onChangeText={setValor}
@@ -223,14 +223,14 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
                 <View style={estilos.linha}>
                   <TextInput
                     style={[estilos.input, estilos.metade]}
-                    placeholder="Parcela atual"
+                    placeholderTextColor="#9e9e9e" placeholder="Parcela atual"
                     keyboardType="number-pad"
                     value={parcelaAtual}
                     onChangeText={setParcelaAtual}
                   />
                   <TextInput
                     style={[estilos.input, estilos.metade]}
-                    placeholder="Total de parcelas"
+                    placeholderTextColor="#9e9e9e" placeholder="Total de parcelas"
                     keyboardType="number-pad"
                     value={totalParcelas}
                     onChangeText={setTotalParcelas}

@@ -76,7 +76,7 @@ export default function CalculadoraScreen({ navigation }) { // navigation vem do
                   <Text>{area.nome} (%)</Text>
                   <TextInput
                     style={estilos.input}
-                    placeholder={area.nome}
+                    placeholderTextColor="#9e9e9e" placeholder={area.nome}
                     keyboardType="number-pad"
                     value={campos[area.id]}
                     onChangeText={(texto) => setCampos({ ...campos, [area.id]: texto })}

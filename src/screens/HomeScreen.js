@@ -155,7 +155,7 @@ export default function HomeScreen({ navigation }) {
         <View style={estilos.fundoModal}>
           <View style={estilos.modal}>
             <Text style={estilos.subtitulo}>Seu nome</Text>
-            <TextInput style={estilos.input} placeholder="Nome" value={nome} onChangeText={setNome} />
+            <TextInput style={estilos.input} placeholderTextColor="#9e9e9e" placeholder="Nome" value={nome} onChangeText={setNome} />
             <Pressable style={estilos.botao} onPress={salvar}>
               <Text style={estilos.botaoTexto}>Salvar</Text>
             </Pressable>
