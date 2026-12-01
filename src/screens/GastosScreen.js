@@ -7,6 +7,7 @@ import { parcelaNoMes } from '../utils/gastos';
 import { TIPOS_ENTRADA, entradasDoMes, nomeTipoEntrada } from '../utils/entradas';
 import { formatarReais } from '../utils/formato';
 import BotaoOpcao from '../components/BotaoOpcao';
+import Logo from '../components/Logo';
 
 const TIPOS = [ // os 3 grupos da lista
   { id: 'fixo', nome: 'Fixo', titulo: 'Fixos' },
@@ -117,7 +118,10 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
   return (
     <SafeAreaView style={estilos.tela}>
       <ScrollView ref={scrollRef} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
-        <Text style={estilos.titulo}>Gastos e entradas</Text>
+        <View style={estilos.cabecalho}>
+          <Text style={estilos.titulo}>Gastos e entradas</Text>
+          <Logo />
+        </View>
         <Text style={estilos.dica}>Toque num item para editar. Segure para excluir.</Text>
         <Text style={estilos.total}>
           Entradas: {formatarReais(somar(entradasMes))} · Gastos: {formatarReais(somar(doMes))}
@@ -262,6 +266,7 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: '#f5f5f5' },
   conteudo: { padding: 16, paddingBottom: 40 },
+  cabecalho: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, // título à esquerda, logo no canto
   titulo: { fontSize: 24, fontWeight: '700' },
   dica: { color: '#757575', fontSize: 12, marginTop: 2 },
   linhaEditando: { backgroundColor: '#e8f5e9', borderRadius: 6 },

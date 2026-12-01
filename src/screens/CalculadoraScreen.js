@@ -11,6 +11,7 @@ import { entradasDoMes } from '../utils/entradas';
 import { formatarReais, formatarPercentual } from '../utils/formato';
 import BarraProgresso from '../components/BarraProgresso';
 import BotaoOpcao from '../components/BotaoOpcao';
+import Logo from '../components/Logo';
 
 export default function CalculadoraScreen({ navigation }) { // navigation vem do Tab Navigator
   const { perfil, gastos, entradas, salvarPlano } = useFinancas();
@@ -49,9 +50,12 @@ export default function CalculadoraScreen({ navigation }) { // navigation vem do
   return (
     <SafeAreaView style={estilos.tela}>
       <ScrollView contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
-        <Pressable onPress={() => navigation.navigate('Home')}>
-          <Text style={estilos.voltar}>‹ Voltar</Text>
-        </Pressable>
+        <View style={estilos.topo}>{/* Voltar à esquerda, logo no canto */}
+          <Pressable onPress={() => navigation.navigate('Home')}>
+            <Text style={estilos.voltar}>‹ Voltar</Text>
+          </Pressable>
+          <Logo />
+        </View>
         <Text style={estilos.titulo}>Calculadora de Tetos</Text>
 
         <View style={estilos.cartao}>
@@ -140,7 +144,8 @@ export default function CalculadoraScreen({ navigation }) { // navigation vem do
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: '#f5f5f5' },
   conteudo: { padding: 16, paddingBottom: 40 },
-  voltar: { color: '#1b5e20', fontSize: 16, marginBottom: 8 },
+  topo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
+  voltar: { color: '#1b5e20', fontSize: 16 },
   titulo: { fontSize: 24, fontWeight: '700', marginBottom: 12 },
   cartao: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 12 },
   renda: { fontSize: 22, fontWeight: '700', marginVertical: 4 },

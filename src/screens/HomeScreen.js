@@ -11,6 +11,7 @@ import {
 import { entradasDoMes } from '../utils/entradas';
 import { formatarReais } from '../utils/formato';
 import BarraProgresso from '../components/BarraProgresso';
+import Logo from '../components/Logo';
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', // getMonth() vai de 0 a 11
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -70,6 +71,7 @@ export default function HomeScreen({ navigation }) {
   return (
     <SafeAreaView style={estilos.tela}>
       <ScrollView contentContainerStyle={estilos.conteudo}>
+        <Logo style={estilos.logo} />{/* canto superior direito, em cima do Sair */}
         <View style={estilos.linha}>
           <Pressable onPress={abrirPerfil}>
             <Text style={estilos.ola}>Olá{perfil.nome ? `, ${perfil.nome}` : ''} · editar</Text>
@@ -181,6 +183,7 @@ const estilos = StyleSheet.create({
   centro: { justifyContent: 'center', alignItems: 'center' },
   conteudo: { padding: 16, paddingBottom: 40 },
   ola: { color: '#757575' },
+  logo: { alignSelf: 'flex-end', marginBottom: 4 },
   titulo: { fontSize: 24, fontWeight: '700', marginBottom: 12 },
   cartao: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 12 },
   rotulo: { color: '#757575', marginBottom: 6 },

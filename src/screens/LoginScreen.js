@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
+import Logo from '../components/Logo';
 
 // a tela tem 3 modos: 'cadastro' (sem conta salva), 'entrar' e 'recuperar' (esqueci a senha)
 export default function LoginScreen() {
@@ -80,6 +81,7 @@ export default function LoginScreen() {
         style={estilos.centro}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined} // no android o teclado já empurra a tela
       >
+        <Logo tamanho={88} style={estilos.logoImagem} />
         <Text style={estilos.logo}>Olho no Bolso</Text>
         <Text style={estilos.slogan}>Seu salário, sob controle.</Text>
 
@@ -167,6 +169,7 @@ export default function LoginScreen() {
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: '#f5f5f5' },
   centro: { flex: 1, justifyContent: 'center', padding: 24 },
+  logoImagem: { alignSelf: 'center', marginBottom: 12 },
   logo: { fontSize: 32, fontWeight: '800', color: '#1b5e20', textAlign: 'center' },
   slogan: { textAlign: 'center', color: '#757575', marginBottom: 24 },
   cartao: { backgroundColor: '#fff', borderRadius: 12, padding: 20 },

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "olho-no-bolso",
+    "name": "Olho no Bolso",
     "slug": "olho-no-bolso",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,7 +12,7 @@
     "android": {
       "package": "com.mariabarbosavs7.olhonobolso",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#141D3D",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
