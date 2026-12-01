@@ -22,6 +22,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "espelhar": "powershell -ExecutionPolicy Bypass -File scripts/espelhar-celular.ps1",
     "test": "node --no-warnings --experimental-test-module-mocks --test tests/*.test.mjs"
   },
   "private": true

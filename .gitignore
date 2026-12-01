@@ -42,3 +42,6 @@ yarn-error.*
 
 # testes de tela
 tests/telas/build/
+
+# gravacoes do espelhamento (scripts/espelhar-celular.ps1)
+gravacoes/
