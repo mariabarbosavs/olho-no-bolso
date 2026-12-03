@@ -18,13 +18,7 @@ export default function LoginScreen() {
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
 
-  const refs = { // pra conseguir dar foco no próximo campo
-    nome: useRef(null),
-    email: useRef(null),
-    senha: useRef(null),
-    palavra: useRef(null),
-    confirmacao: useRef(null),
-  };
+  const campos = useRef({}); // input de cada campo, pra conseguir dar foco no próximo
 
   const contaSemPalavra = Boolean(usuario) && !usuario.resposta; // conta antiga, de antes da palavra de segurança
 
@@ -91,14 +85,16 @@ export default function LoginScreen() {
     recuperar: ['email', 'palavra', 'senha', 'confirmacao'],
   }[modo];
 
-  function teclado(campo) { // props de teclado de cada campo
+  function teclado(campo) { // props de teclado de cada campo (o Enter fica no avancar)
+    const ultimo = campo === ordem[ordem.length - 1];
+    if (ultimo) return { returnKeyType: 'done' };
+    return { returnKeyType: 'next', submitBehavior: 'submit' }; // não fecha o teclado entre um campo e outro
+  }
+
+  function avancar(campo) { // Enter: foca o próximo campo ou envia no último
     const proximo = ordem[ordem.indexOf(campo) + 1];
-    if (!proximo) return { returnKeyType: 'done', onSubmitEditing: enviar };
-    return {
-      returnKeyType: 'next',
-      submitBehavior: 'submit', // não fecha o teclado entre um campo e outro
-      onSubmitEditing: () => refs[proximo].current?.focus(),
-    };
+    if (proximo) campos.current[proximo]?.focus();
+    else enviar();
   }
 
   return (
@@ -118,16 +114,17 @@ export default function LoginScreen() {
 
           {modo === 'cadastro' && ( // nome só no cadastro
             <TextInput
-              ref={refs.nome}
+              ref={(input) => { campos.current.nome = input; }}
               style={estilos.input}
               placeholderTextColor="#9e9e9e" placeholder="Nome"
               value={nome}
               onChangeText={setNome}
               {...teclado('nome')}
+              onSubmitEditing={() => avancar('nome')}
             />
           )}
           <TextInput
-            ref={refs.email}
+            ref={(input) => { campos.current.email = input; }}
             style={estilos.input}
             placeholderTextColor="#9e9e9e" placeholder="E-mail"
             keyboardType="email-address"
@@ -135,46 +132,51 @@ export default function LoginScreen() {
             value={email}
             onChangeText={setEmail}
             {...teclado('email')}
+            onSubmitEditing={() => avancar('email')}
           />
           {modo === 'recuperar' && ( // campos extras do esqueci a senha
             <TextInput
-              ref={refs.palavra}
+              ref={(input) => { campos.current.palavra = input; }}
               style={estilos.input}
               placeholderTextColor="#9e9e9e" placeholder="Palavra de segurança"
               autoCapitalize="none"
               value={palavra}
               onChangeText={setPalavra}
               {...teclado('palavra')}
+              onSubmitEditing={() => avancar('palavra')}
             />
           )}
           <CampoSenha
-            ref={refs.senha}
+            ref={(input) => { campos.current.senha = input; }}
             style={estilos.input}
             placeholderTextColor="#9e9e9e" placeholder={modo === 'recuperar' ? 'Nova senha' : 'Senha'}
             value={senha}
             onChangeText={setSenha}
             {...teclado('senha')}
+            onSubmitEditing={() => avancar('senha')}
           />
           {modo === 'recuperar' && (
             <CampoSenha
-              ref={refs.confirmacao}
+              ref={(input) => { campos.current.confirmacao = input; }}
               style={estilos.input}
               placeholderTextColor="#9e9e9e" placeholder="Confirmar nova senha"
               value={confirmacao}
               onChangeText={setConfirmacao}
               {...teclado('confirmacao')}
+              onSubmitEditing={() => avancar('confirmacao')}
             />
           )}
           {modo === 'cadastro' && (
             <>
               <TextInput
-                ref={refs.palavra}
+                ref={(input) => { campos.current.palavra = input; }}
                 style={estilos.input}
                 placeholderTextColor="#9e9e9e" placeholder="Palavra de segurança"
                 autoCapitalize="none"
                 value={palavra}
                 onChangeText={setPalavra}
                 {...teclado('palavra')}
+                onSubmitEditing={() => avancar('palavra')}
               />
               <Text style={estilos.dica}>Ex.: nome do primeiro pet. Serve para recuperar a senha.</Text>
             </>
