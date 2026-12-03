@@ -83,8 +83,13 @@ export function somar(gastos) {
   return gastos.reduce((soma, g) => soma + g.valor, 0); // 0 = valor inicial
 }
 
+// gastos de uma categoria, do maior pro menor (lista que abre ao tocar na categoria)
+export function gastosDaCategoria(gastos, categoriaId) {
+  return gastos.filter((g) => g.categoria === categoriaId).sort((a, b) => b.valor - a.valor);
+}
+
 export function gastoPorCategoria(gastos, categoriaId) {
-  return somar(gastos.filter((g) => g.categoria === categoriaId));
+  return somar(gastosDaCategoria(gastos, categoriaId));
 }
 
 export function statusUso(percentual) {
@@ -93,5 +98,6 @@ export function statusUso(percentual) {
   return 'ok';
 }
 
-export const CORES_STATUS = { ok: '#2e7d32', atencao: '#f9a825', acima: '#c62828' }; // verde / amarelo / vermelho
+export const CORES_STATUS = { ok: '#a5d6a7', atencao: '#ffe082', acima: '#ef9a9a' }; // tons pastel pras barras: verde / amarelo / vermelho
+export const CORES_TEXTO_STATUS = { ok: '#4e7d55', atencao: '#8d6e1f', acima: '#a65552' }; // mesmos tons, mais escuros pra dar leitura no fundo branco
 export const NOME_STATUS = { ok: 'OK', atencao: 'Atenção', acima: 'Acima do teto' };

@@ -5,7 +5,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
 import {
-  CATEGORIAS, PLANOS, PLANO_PADRAO, CORES_STATUS, percentuaisDoPlano, tetoCategoria,
+  CATEGORIAS, PLANOS, PLANO_PADRAO, CORES_STATUS, CORES_TEXTO_STATUS, percentuaisDoPlano, tetoCategoria,
   gastosDoMes, gastoPorCategoria, somar, statusUso,
 } from '../utils/tetos';
 import { entradasDoMes } from '../utils/entradas';
@@ -123,7 +123,7 @@ export default function HomeScreen({ navigation }) {
               <View key={a.id} style={estilos.espaco}>
                 <View style={estilos.linha}>
                   <Text style={estilos.negrito}>{a.nome}</Text>
-                  <Text style={{ color: CORES_STATUS[statusUso(a.pct)] }}>{a.pct}%</Text>
+                  <Text style={{ color: CORES_TEXTO_STATUS[statusUso(a.pct)] }}>{a.pct}%</Text>
                 </View>
                 <BarraProgresso percentual={a.pct} cor={CORES_STATUS[statusUso(a.pct)]} />
                 <Text style={estilos.pequeno}>{formatarReais(a.gasto)} de {formatarReais(a.teto)}</Text>

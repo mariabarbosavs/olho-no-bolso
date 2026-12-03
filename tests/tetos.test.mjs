@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AREAS, CATEGORIAS, PLANOS, PLANO_PADRAO, percentuaisDoPlano, validarPercentuais,
-  percentualCategoria, tetoCategoria, somar, gastoPorCategoria, statusUso, CORES_STATUS, NOME_STATUS,
+  percentualCategoria, tetoCategoria, somar, gastoPorCategoria, gastosDaCategoria, statusUso, CORES_STATUS, CORES_TEXTO_STATUS, NOME_STATUS,
 } from '../src/utils/tetos.js';
 
 const EQUILIBRADO = { necessidades: 50, estilo: 30, futuro: 20 };
@@ -83,11 +83,21 @@ test('somar e gastoPorCategoria', () => {
   assert.equal(gastoPorCategoria(g, 'lazer'), 0);
 });
 
+test('gastosDaCategoria lista só a categoria, do maior pro menor', () => {
+  const g = [
+    { id: 'a', valor: 230, categoria: 'moradia' }, { id: 'b', valor: 580, categoria: 'alimentacao' },
+    { id: 'c', valor: 850, categoria: 'moradia' },
+  ];
+  assert.deepEqual(gastosDaCategoria(g, 'moradia').map((x) => x.id), ['c', 'a']);
+  assert.deepEqual(gastosDaCategoria(g, 'lazer'), []);
+  assert.deepEqual(g.map((x) => x.id), ['a', 'b', 'c']); // não mexe na lista original
+});
+
 test('status nos limites de 80% e 100%', () => {
   assert.equal(statusUso(0), 'ok');
   assert.equal(statusUso(79), 'ok');
   assert.equal(statusUso(80), 'atencao');
   assert.equal(statusUso(100), 'atencao');
   assert.equal(statusUso(101), 'acima');
-  for (const s of ['ok', 'atencao', 'acima']) { assert.ok(CORES_STATUS[s]); assert.ok(NOME_STATUS[s]); }
+  for (const s of ['ok', 'atencao', 'acima']) { assert.ok(CORES_STATUS[s]); assert.ok(CORES_TEXTO_STATUS[s]); assert.ok(NOME_STATUS[s]); }
 });
