@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  View, Text, TextInput, Pressable, ScrollView, Modal, ActivityIndicator, StyleSheet, Alert,
+  View, Text, TextInput, Pressable, ScrollView, Modal, ActivityIndicator, StyleSheet, Alert, KeyboardAvoidingView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
@@ -152,7 +152,7 @@ export default function HomeScreen({ navigation }) {
       </ScrollView>
 
       <Modal visible={editando} transparent animationType="slide" onRequestClose={() => setEditando(false)}>
-        <View style={estilos.fundoModal}>
+        <KeyboardAvoidingView style={estilos.fundoModal} behavior="padding">{/* sobe o cartão junto com o teclado */}
           <View style={estilos.modal}>
             <Text style={estilos.subtitulo}>Seu nome</Text>
             <TextInput style={estilos.input} placeholderTextColor="#9e9e9e" placeholder="Nome" value={nome} onChangeText={setNome} />
@@ -163,7 +163,7 @@ export default function HomeScreen({ navigation }) {
               <Text style={estilos.cancelar}>Cancelar</Text>
             </Pressable>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </SafeAreaView>
   );

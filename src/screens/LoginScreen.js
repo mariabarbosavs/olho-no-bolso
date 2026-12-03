@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
 import Logo from '../components/Logo';
@@ -104,9 +104,10 @@ export default function LoginScreen() {
   return (
     <SafeAreaView style={estilos.tela}>
       <KeyboardAvoidingView
-        style={estilos.centro}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined} // no android o teclado já empurra a tela
+        style={estilos.tela}
+        behavior="padding" // Android edge-to-edge: sem behavior o teclado tampa os campos
       >
+        <ScrollView contentContainerStyle={estilos.centro} keyboardShouldPersistTaps="handled">{/* rola se o cadastro não couber acima do teclado */}
         <Logo tamanho={88} style={estilos.logoImagem} />
         <Text style={estilos.logo}>Olho no Bolso</Text>
         <Text style={estilos.slogan}>Seu salário, sob controle.</Text>
@@ -202,6 +203,7 @@ export default function LoginScreen() {
             </Pressable>
           )}
         </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -209,7 +211,7 @@ export default function LoginScreen() {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: '#f5f5f5' },
-  centro: { flex: 1, justifyContent: 'center', padding: 24 },
+  centro: { flexGrow: 1, justifyContent: 'center', padding: 24 },
   logoImagem: { alignSelf: 'center', marginBottom: 12 },
   logo: { fontSize: 32, fontWeight: '800', color: '#1b5e20', textAlign: 'center' },
   slogan: { textAlign: 'center', color: '#757575', marginBottom: 24 },

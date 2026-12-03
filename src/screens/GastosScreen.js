@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
 import { CATEGORIAS, gastosDoMes, somar } from '../utils/tetos';
@@ -119,6 +119,7 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
 
   return (
     <SafeAreaView style={estilos.tela}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">{/* Android edge-to-edge: a tela não encolhe sozinha com o teclado */}
       <ScrollView ref={scrollRef} contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
         <View style={estilos.cabecalho}>
           <Text style={estilos.titulo}>Gastos e entradas</Text>
@@ -269,6 +270,7 @@ export default function GastosScreen({ route }) { // route.params.modo vem dos a
           )}
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

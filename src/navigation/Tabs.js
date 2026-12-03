@@ -17,6 +17,7 @@ export default function Tabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({ // mesma config pra todas as abas
         headerShown: false, // cada tela já tem o próprio título
+        tabBarHideOnKeyboard: true, // esconde as abas com o teclado aberto, sobra mais espaço
         tabBarActiveTintColor: '#1b5e20', // verde na aba selecionada
         tabBarIcon: ({ color, size }) => ( // escolhe o ícone pelo nome da rota
           <Ionicons name={ICONES[route.name]} size={size} color={color} />

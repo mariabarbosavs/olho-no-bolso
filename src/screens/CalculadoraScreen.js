@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, Alert, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFinancas } from '../context/FinancasContext';
 import {
@@ -49,6 +49,7 @@ export default function CalculadoraScreen({ navigation }) { // navigation vem do
 
   return (
     <SafeAreaView style={estilos.tela}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">{/* Android edge-to-edge: a tela não encolhe sozinha com o teclado */}
       <ScrollView contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
         <View style={estilos.topo}>{/* Voltar à esquerda, logo no canto */}
           <Pressable onPress={() => navigation.navigate('Home')}>
@@ -137,6 +138,7 @@ export default function CalculadoraScreen({ navigation }) { // navigation vem do
 
         <Text style={estilos.legenda}>OK até 80% · Atenção de 80% a 100% · Acima do teto</Text>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
